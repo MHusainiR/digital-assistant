@@ -1,0 +1,43 @@
+{% extends 'base.html' %}
+
+{% block title %}Edit Catatan{% endblock %}
+
+{% block content %}
+
+<div class="card shadow-sm">
+    <div class="card-body">
+
+        <h3 class="mb-4">Edit Catatan</h3>
+
+        <form method="post">
+            {% csrf_token %}
+
+            <div class="mb-3">
+                <label class="form-label">Judul</label>
+                <input type="text" name="title"
+                       value="{{ note.title }}"
+                       class="form-control" required>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Isi Catatan</label>
+                <textarea name="content" rows="5"
+                          class="form-control" required>
+{{ note.content }}</textarea>
+            </div>
+
+            <button type="submit" class="btn btn-primary">
+                Simpan Perubahan
+            </button>
+
+            <a href="{% url 'note_list' %}"
+               class="btn btn-secondary">
+               Batal
+            </a>
+        </form>
+
+    </div>
+</div>
+
+{% endblock %}
+
